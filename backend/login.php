@@ -3,14 +3,14 @@ require __DIR__ . '/funcoes.php';
 exigir_metodo('POST');
 
 $d = entrada();
-$email = strtolower(trim((string) ($d['email'] ?? '')));
-$senha = (string) ($d['senha'] ?? '');
+$email = strtolower(trim((string) (pegar($d, 'email', ''))));
+$senha = (string) (pegar($d, 'senha', ''));
 
 $conexao = conectar();
 $l = consultar($conexao,
     'SELECT id_usuario, senha_hash FROM usuario WHERE email = ?', 's', [$email]);
 
-if (!$l || !password_verify($senha, $l[0]['senha_hash'])) {
+if (!$l || !verificar_senha($senha, $l[0]['senha_hash'])) {
     erro('E-mail ou senha inválidos.', 401);
 }
 
@@ -20,6 +20,6 @@ $_SESSION['id_usuario'] = $idUsuario;
 
 // registra o acesso na tabela log_acesso
 consultar($conexao, 'INSERT INTO log_acesso (id_usuario, ip) VALUES (?, ?)',
-    'is', [$idUsuario, $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0']);
+    'is', [$idUsuario, pegar($_SERVER, 'REMOTE_ADDR', '0.0.0.0')]);
 
 responder(['ok' => true]);

@@ -4,8 +4,6 @@ $usuario = "root";
 $senha = "usbw";
 $banco = "poupanca";
 
-// No USBWebserver o MySQL costuma rodar na porta 3307.
-// Se a conexão falhar, use: mysqli_connect($servidor, $usuario, $senha, $banco, 3307)
 $conexao = mysqli_connect($servidor, $usuario, $senha, $banco);
 
 if (!$conexao) {

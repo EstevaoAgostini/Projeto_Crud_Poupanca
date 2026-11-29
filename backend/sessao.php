@@ -1,5 +1,4 @@
 <?php
-// Confirma que há login ativo e devolve os dados do cabeçalho/saldo.
 require __DIR__ . '/funcoes.php';
 exigir_metodo('GET');
 $idUsuario = exigir_login();
