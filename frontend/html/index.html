@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar | Banco VIO</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body class="auth">
+  <section class="hero">
+    <img src="../img/logo.png" alt="Banco VIO" class="logo">
+    <span class="selo">POUPANÇA DIGITAL</span>
+    <h1>O seu próximo passo começa com uma reserva.</h1>
+    <p>Um lugar simples para cuidar do seu dinheiro.</p>
+    <p>Poupe no seu ritmo, acompanhe cada conquista.</p>
+    <img src="../img/ilustracao.png" alt="Ilustração do Banco VIO" class="ilustracao">
+  </section>
+
+  <section class="lado-form">
+    <form id="form-login" class="card" novalidate>
+      <span class="etiqueta">Bem-vindo de volta</span>
+      <h2>Bom ter você aqui.</h2>
+      <p class="sub">Entre para acompanhar sua reserva.</p>
+
+      <label for="email">E-mail</label>
+      <input type="email" id="email" placeholder="seunome@email.com" autocomplete="email">
+
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" placeholder="Sua senha" autocomplete="current-password">
+
+      <div id="alerta" class="alerta" hidden></div>
+
+      <button type="submit" id="btn-entrar" class="btn">Entrar</button>
+      <a href="cadastro.html" class="btn btn-sec">Criar conta</a>
+    </form>
+  </section>
+
+  <script src="../js/comum.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>

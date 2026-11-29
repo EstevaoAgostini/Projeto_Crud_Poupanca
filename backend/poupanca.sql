@@ -1,6 +1,6 @@
 -- 1. criando o banco
 CREATE DATABASE IF NOT EXISTS poupanca
-DEFAULT CHARACTER utf8
+DEFAULT CHARACTER SET utf8
 DEFAULT COLLATE utf8_general_ci;
 
 USE poupanca;
@@ -13,7 +13,7 @@ CREATE TABLE usuario (
     cpf VARCHAR(14) NOT NULL UNIQUE,
     senha_hash VARCHAR(255) NOT NULL,
     criado_em DATETIME DEFAULT CURRENT_TIMESTAMP
-);
+) ENGINE=InnoDB;
 
 -- 3. tabela das contas poupança
 CREATE TABLE conta_poupanca (
@@ -21,12 +21,12 @@ CREATE TABLE conta_poupanca (
     id_usuario INT NOT NULL UNIQUE,
     numero_conta VARCHAR(10) NOT NULL UNIQUE,
     saldo DECIMAL(12,2) NOT NULL DEFAULT 0.00,
-    
+
     CONSTRAINT fk_conta_usuario
         FOREIGN KEY (id_usuario)
         REFERENCES usuario(id_usuario)
         ON DELETE CASCADE
-);
+) ENGINE=InnoDB;
 
 -- 4. tabela das transações
 CREATE TABLE transacao (
@@ -37,11 +37,13 @@ CREATE TABLE transacao (
     saldo_apos_transacao DECIMAL(12,2) NOT NULL,
     data_hora DATETIME DEFAULT CURRENT_TIMESTAMP,
 
+    INDEX idx_transacao_conta_data (id_conta, data_hora),
+
     CONSTRAINT fk_transacao_conta
         FOREIGN KEY (id_conta)
         REFERENCES conta_poupanca(id_conta)
-        ON DELETE CASCADE,
-);
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
 
 -- 5. tabela dos logins de acesso
 CREATE TABLE log_acesso (
@@ -54,4 +56,4 @@ CREATE TABLE log_acesso (
         FOREIGN KEY (id_usuario)
         REFERENCES usuario(id_usuario)
         ON DELETE CASCADE
-);
+) ENGINE=InnoDB;

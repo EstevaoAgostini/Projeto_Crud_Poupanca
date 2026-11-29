@@ -1,0 +1,10 @@
+<?php
+require __DIR__ . '/funcoes.php';
+exigir_metodo('POST');
+$idUsuario = exigir_login();
+
+$d = entrada();
+$centavos = ler_valor($d['valor'] ?? null);
+
+$saldo = movimentar(conectar(), $idUsuario, 'SAQUE', $centavos);
+responder(['ok' => true, 'saldo' => $saldo]);

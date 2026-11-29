@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu perfil | Banco VIO</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body class="app">
+  <header class="topo">
+    <div class="topo-marca">
+      <img src="../img/logo.png" alt="Banco VIO" class="logo">
+      <span class="selo">POUPANÇA DIGITAL</span>
+    </div>
+    <div class="topo-info">
+      <div><strong>Minha poupança</strong><small id="topo-conta"></small></div>
+      <span id="topo-nome" class="topo-nome"></span>
+      <button type="button" id="btn-sair" class="btn-link">Sair</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="menu" class="menu" aria-label="Menu principal"></nav>
+    <main class="conteudo">
+      <h1>Meu perfil</h1>
+      <p class="sub">Confira suas informações pessoais e os dados da sua conta.</p>
+      <div id="alerta" class="alerta" hidden></div>
+
+      <section class="card">
+        <div class="card-topo"><h2>Dados pessoais</h2><span class="badge-ativa">Conta ativa</span></div>
+        <p class="sub">Informações vinculadas ao seu cadastro no Banco VIO.</p>
+        <dl class="dados">
+          <div><dt>Nome completo</dt><dd id="p-nome"></dd></div>
+          <div><dt>E-mail cadastrado</dt><dd id="p-email"></dd></div>
+          <div><dt>CPF</dt><dd id="p-cpf"></dd></div>
+        </dl>
+      </section>
+
+      <section class="card">
+        <h2>Dados da conta</h2>
+        <dl class="dados">
+          <div><dt>Número da conta</dt><dd id="p-conta"></dd></div>
+          <div><dt>Data de criação da conta</dt><dd id="p-criada"></dd></div>
+        </dl>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/comum.js"></script>
+  <script src="../js/perfil.js"></script>
+</body>
+</html>

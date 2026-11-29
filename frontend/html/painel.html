@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel | Banco VIO</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body class="app">
+  <header class="topo">
+    <div class="topo-marca">
+      <img src="../img/logo.png" alt="Banco VIO" class="logo">
+      <span class="selo">POUPANÇA DIGITAL</span>
+    </div>
+    <div class="topo-info">
+      <div><strong>Minha poupança</strong><small id="topo-conta"></small></div>
+      <span id="topo-nome" class="topo-nome"></span>
+      <button type="button" id="btn-sair" class="btn-link">Sair</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="menu" class="menu" aria-label="Menu principal"></nav>
+    <main class="conteudo">
+      <h1 id="ola">Olá</h1>
+      <p class="sub">Sua reserva está aqui. Vamos cuidar do seu próximo passo?</p>
+      <div id="alerta" class="alerta" hidden></div>
+
+      <section class="saldo-card">
+        <div>
+          <span class="etiqueta">Saldo disponível</span>
+          <strong id="saldo" class="saldo-valor">R$ 0,00</strong>
+          <small id="conta-info"></small>
+        </div>
+        <div class="acoes">
+          <span class="badge-ativa">Conta ativa</span>
+          <a class="btn" href="depositar.html">Depositar</a>
+          <a class="btn btn-sec" href="sacar.html">Sacar</a>
+        </div>
+      </section>
+
+      <section class="resumo">
+        <h2 id="titulo-mes">Neste mês</h2>
+        <div class="grade-2">
+          <div class="card"><span class="etiqueta">Depósitos</span><strong id="mes-dep" class="pos">R$ 0,00</strong></div>
+          <div class="card"><span class="etiqueta">Saques</span><strong id="mes-saq" class="neg">R$ 0,00</strong></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="etiqueta">Movimentação</span>
+        <h2>Últimas transações</h2>
+        <div id="tabela-wrap" class="tabela-rolagem" hidden>
+          <table>
+            <thead><tr><th>Data</th><th>Tipo</th><th>Valor</th><th>Saldo após</th></tr></thead>
+            <tbody id="corpo-tabela"></tbody>
+          </table>
+        </div>
+        <p id="vazio" class="vazio" hidden>Você ainda não tem movimentações. Que tal fazer o primeiro depósito?</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/comum.js"></script>
+  <script src="../js/painel.js"></script>
+</body>
+</html>

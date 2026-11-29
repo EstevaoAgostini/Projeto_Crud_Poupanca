@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extrato | Banco VIO</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body class="app">
+  <header class="topo">
+    <div class="topo-marca">
+      <img src="../img/logo.png" alt="Banco VIO" class="logo">
+      <span class="selo">POUPANÇA DIGITAL</span>
+    </div>
+    <div class="topo-info">
+      <div><strong>Minha poupança</strong><small id="topo-conta"></small></div>
+      <span id="topo-nome" class="topo-nome"></span>
+      <button type="button" id="btn-sair" class="btn-link">Sair</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="menu" class="menu" aria-label="Menu principal"></nav>
+    <main class="conteudo">
+      <h1>Extrato</h1>
+      <p class="sub">Cada movimento da sua conta, com clareza.</p>
+
+      <form id="filtros" class="card filtros">
+        <div>
+          <label for="tipo">Filtrar por</label>
+          <select id="tipo">
+            <option value="">Todos</option>
+            <option value="DEPOSITO">Depósitos</option>
+            <option value="SAQUE">Saques</option>
+          </select>
+        </div>
+        <div><label for="inicio">De</label><input type="date" id="inicio"></div>
+        <div><label for="fim">Até</label><input type="date" id="fim"></div>
+        <button type="submit" class="btn">Aplicar filtros</button>
+      </form>
+      <div id="alerta" class="alerta" hidden></div>
+
+      <section class="grade-3" style="margin: 20px 0;">
+        <div class="card"><span class="etiqueta">Depósitos no período</span><strong id="total-dep" class="pos">R$ 0,00</strong></div>
+        <div class="card"><span class="etiqueta">Saques no período</span><strong id="total-saq" class="neg">R$ 0,00</strong></div>
+        <div class="card"><span class="etiqueta">Saldo atual</span><strong id="saldo-atual">R$ 0,00</strong></div>
+      </section>
+
+      <section class="card">
+        <div class="tabela-topo"><h2>Movimentações</h2><small id="periodo"></small></div>
+        <div id="tabela-wrap" class="tabela-rolagem" hidden>
+          <table>
+            <thead><tr><th>Data</th><th>Tipo</th><th>Valor</th><th>Saldo após a operação</th></tr></thead>
+            <tbody id="corpo-tabela"></tbody>
+          </table>
+        </div>
+        <p id="vazio" class="vazio" hidden>Nenhuma movimentação encontrada neste período.</p>
+        <div class="rodape-tabela"><span id="contagem"></span><span id="saldo-inicio"></span></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/comum.js"></script>
+  <script src="../js/extrato.js"></script>
+</body>
+</html>

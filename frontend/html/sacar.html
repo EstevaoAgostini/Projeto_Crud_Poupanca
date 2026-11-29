@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sacar | Banco VIO</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body class="app">
+  <header class="topo">
+    <div class="topo-marca">
+      <img src="../img/logo.png" alt="Banco VIO" class="logo">
+      <span class="selo">POUPANÇA DIGITAL</span>
+    </div>
+    <div class="topo-info">
+      <div><strong>Minha poupança</strong><small id="topo-conta"></small></div>
+      <span id="topo-nome" class="topo-nome"></span>
+      <button type="button" id="btn-sair" class="btn-link">Sair</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="menu" class="menu" aria-label="Menu principal"></nav>
+    <main class="conteudo">
+      <h1>Sacar</h1>
+      <p class="sub">Movimente sua reserva quando precisar.</p>
+
+      <div class="grade-form">
+        <form id="form" class="card" novalidate>
+          <h2>Retirar da sua reserva</h2>
+          <p class="sub">Informe o valor que deseja sacar.</p>
+
+          <label for="valor">Valor do saque</label>
+          <div class="campo-moeda">
+            <span>R$</span>
+            <input type="text" id="valor" inputmode="numeric" autocomplete="off">
+          </div>
+          <div id="alerta" class="alerta" hidden></div>
+
+          <div class="previa">
+            <div><span>Valor solicitado</span><strong id="previa-valor" class="neg">R$ 0,00</strong></div>
+            <div><span>Saldo após o saque</span><strong id="previa-saldo">R$ 0,00</strong></div>
+          </div>
+
+          <div class="acoes">
+            <button type="submit" id="btn-confirmar" class="btn" disabled>Confirmar saque</button>
+            <a class="btn btn-sec" href="painel.html">Voltar</a>
+          </div>
+        </form>
+
+        <aside>
+          <div class="card destaque">
+            <span class="etiqueta">Sua poupança</span>
+            <small>Saldo disponível</small>
+            <strong id="saldo">R$ 0,00</strong>
+            <small id="conta-info"></small>
+          </div>
+          <div class="card">
+            <h3>Antes de confirmar</h3>
+            <p class="sub">Use um valor maior que zero e dentro do seu saldo disponível. Cada saque fica registrado no seu extrato.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/comum.js"></script>
+  <script src="../js/sacar.js"></script>
+</body>
+</html>
