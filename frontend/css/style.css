@@ -1,14 +1,14 @@
 /* ========== Banco VIO - estilo geral ========== */
 :root {
-  --escura: #0b3b36;
-  --principal: #0f766e;
-  --principal-hover: #0c5f58;
-  --clara: #ccfbf1;
-  --fundo: #f3f7f6;
-  --card: #ffffff;
-  --texto: #12312d;
-  --suave: #5b7571;
-  --borda: #dbe7e4;
+  --escura: #272344;
+  --principal: #6554C0;
+  --principal-hover: #5141A6;
+  --clara: #EBEAFB;
+  --fundo: #F5F7FB;
+  --card: #FFFFFF;
+  --texto: #24243A;
+  --suave: #77788C;
+  --borda: #E4E5EF;
   --positivo: #15803d;
   --negativo: #b42318;
   --erro-fundo: #fef0ee;
@@ -223,14 +223,14 @@ select:focus {
 }
 
 .destaque {
-  background: var(--escura);
-  color: #fff;
-  border: 0;
+  background: var(--clara);
+  color: var(--texto);
+  border: 1px solid var(--borda);
 }
 
 .destaque .etiqueta,
 .destaque small {
-  color: #9bd8cf;
+  color: var(--suave);
 }
 
 .destaque strong {
@@ -285,8 +285,9 @@ select:focus {
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
-  background: var(--escura);
-  color: #fff;
+  background: var(--clara);
+  color: var(--texto);
+  border: 1px solid var(--borda);
   border-radius: var(--raio);
   padding: 28px;
   margin-bottom: 20px;
@@ -294,7 +295,7 @@ select:focus {
 
 .saldo-card .etiqueta,
 .saldo-card small {
-  color: #9bd8cf;
+  color: var(--suave);
 }
 
 .saldo-card .saldo-valor {
@@ -308,12 +309,12 @@ select:focus {
 }
 
 .saldo-card .btn-sec {
-  color: #fff;
-  border-color: #fff;
+  color: var(--principal);
+  border-color: var(--principal);
 }
 
 .saldo-card .btn-sec:hover {
-  background: rgba(255, 255, 255, .15);
+  background: #DDD9F7;
 }
 
 .resumo {
@@ -450,8 +451,8 @@ body.auth {
 }
 
 .hero {
-  background: var(--escura);
-  color: #fff;
+  background: var(--clara);
+  color: var(--texto);
   padding: 56px;
   display: flex;
   flex-direction: column;
@@ -467,7 +468,7 @@ body.auth {
 
 .hero p {
   max-width: 38ch;
-  color: #cfeae6;
+  color: var(--suave);
 }
 
 .hero .logo {
