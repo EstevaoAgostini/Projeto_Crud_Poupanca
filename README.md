@@ -6,8 +6,8 @@ Sistema web para gerenciamento de uma conta poupança pessoal, desenvolvido como
  
 | Nome | Responsabilidade |
 |------|------------------|
-| Eduardo Erlacher Melo | Estruturamento e Programação |
-| Estevão Nunes Agostini | Design e Banco de Dados |
+| Eduardo Erlacher Melo | Estruturamento, Programação e Documentação|
+| Estevão Nunes Agostini | Design, Programação e Banco de Dados |
 | João Pedro Miranda Dossi | Design e Interatividade |
  
 ## Tecnologias utilizadas
