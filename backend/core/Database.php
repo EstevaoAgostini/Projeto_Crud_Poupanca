@@ -11,7 +11,8 @@ class Database
             $config['servidor'],
             $config['usuario'],
             $config['senha'],
-            $config['banco']
+            $config['banco'],
+            $config['porta']
         );
         mysqli_set_charset($conexao, $config['charset']);
 
