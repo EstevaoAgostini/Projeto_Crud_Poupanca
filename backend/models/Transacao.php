@@ -85,6 +85,15 @@ class Transacao
 
     public function listar($idConta, $de = null, $ate = null, $tipo = '')
     {
+        if ($de === null && $ate === null && $tipo === '') {
+            return Database::consultar(
+                $this->conexao,
+                'SELECT tipo, valor, saldo_apos_transacao, data_hora FROM transacao WHERE id_conta = ? ORDER BY data_hora DESC, id_transacao DESC',
+                'i',
+                [$idConta]
+            );
+        }
+
         $sql = 'SELECT tipo, valor, saldo_apos_transacao, data_hora FROM transacao WHERE id_conta = ?';
         $tipos = 'i';
         $params = [$idConta];

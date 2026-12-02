@@ -10,9 +10,10 @@
       el('total-saq').textContent = moeda(d.saques);
       el('saldo-atual').textContent = moeda(d.saldo_atual);
 
-      const n = d.movimentacoes.length;
+      const movimentacoes = Array.isArray(d.movimentacoes) ? d.movimentacoes : [];
+      const n = movimentacoes.length;
       el('contagem').textContent = n === 1 ? '1 movimentação' : `${n} movimentações`;
-      el('corpo-tabela').innerHTML = linhasTabela(d.movimentacoes);
+      el('corpo-tabela').innerHTML = linhasTabela(movimentacoes);
       el('tabela-wrap').hidden = n === 0;
       el('vazio').hidden = n !== 0;
     } catch (erro) {
