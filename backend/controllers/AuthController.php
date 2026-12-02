@@ -15,7 +15,7 @@ class AuthController
 
         if (mb_strlen($nome) < 3 || mb_strlen($nome) > 100) Resposta::erro('Informe seu nome completo.');
         if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 150) Resposta::erro('Informe um e-mail válido.');
-        if (!Validacao::cpfValido($cpf)) Resposta::erro('Informe um CPF válido.');
+        if (strlen($cpf) !== 11) Resposta::erro('Informe o CPF completo.');
         if (strlen($senha) < 8) Resposta::erro('A senha precisa ter pelo menos 8 caracteres.');
         if ($senha !== $confirmar) Resposta::erro('As senhas não conferem.');
 

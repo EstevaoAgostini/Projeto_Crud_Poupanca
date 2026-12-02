@@ -1,4 +1,4 @@
-// máscara do CPF: 000.000.000-00
+// mascara visual do CPF: 000.000.000-00
 el('cpf').addEventListener('input', (e) => {
   e.target.value = e.target.value.replace(/\D/g, '').slice(0, 11)
     .replace(/(\d{3})(\d)/, '$1.$2')
