@@ -16,13 +16,27 @@ async function chamar(arquivo, { metodo = 'GET', corpo = null, consulta = null }
     opcoes.body = JSON.stringify(corpo);
   }
 
-  let resposta, dados;
+  let resposta;
   try {
     resposta = await fetch(url, opcoes);
+  } catch (e) {
+    console.error('Falha de conexão com ' + url, e);
+    throw new Error(`Não foi possível conectar à API (${arquivo}). Verifique o endereço do site e se o Apache do USBWebserver está ativo.`);
+  }
+
+  let dados;
+  try {
     dados = await resposta.json();
   } catch (e) {
-    console.error('Falha ao chamar ' + url, e);
-    throw new Error('Não foi possível falar com o servidor. Confira se o USBWebserver está ligado.');
+    const tipo = resposta.headers.get('Content-Type') || 'desconhecido';
+    console.error(`Resposta inválida de ${url} (HTTP ${resposta.status}, ${tipo})`, e);
+    const formato = tipo.toLowerCase().includes('text/html') ? 'HTML, não JSON' : 'JSON inválido';
+    throw new Error(`A API (${arquivo}) respondeu com ${formato} (HTTP ${resposta.status}). Verifique os erros do PHP no USBWebserver.`);
+  }
+
+  if (!dados || typeof dados !== 'object' || Array.isArray(dados)) {
+    console.error(`Formato JSON inesperado de ${url}`, dados);
+    throw new Error(`A API (${arquivo}) retornou JSON em um formato inesperado. Verifique a resposta do PHP no USBWebserver.`);
   }
 
   if (resposta.status === 401 && !document.body.classList.contains('auth')) {
