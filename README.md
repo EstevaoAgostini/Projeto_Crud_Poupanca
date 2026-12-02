@@ -37,4 +37,9 @@ O protótipo das telas do sistema pode ser acessado pelo link abaixo:
  
 [Ver protótipo no Figma](https://www.figma.com/design/NszAZKUkughuH9Vk0ZbLD5/Banco-VIO?node-id=0-1&p=f&t=EtAQwBi7mWlfCtPs-0)
 
+Caso esteja com o banco de dados aberto, acesse o site com o link abaixo: 
+ 
+[Acesse o Sistema](http://localhost:8080/projeto_crud_poupanca/frontend/html/index.html)
+
+
  
