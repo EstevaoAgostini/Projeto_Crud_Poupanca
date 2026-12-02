@@ -604,26 +604,3 @@ body.auth {
   max-width: 980px;
   width: 100%;
 }
-
-/* ---------- responsividade ---------- */
-@media (max-width: 700px) {
-  body.auth {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    padding: 32px 24px;
-  }
-
-  .hero h1 {
-    font-size: 1.7rem;
-  }
-
-  .hero .ilustracao {
-    max-width: 100%;
-  }
-
-  .lado-form {
-    padding: 28px 20px;
-  }
-}
