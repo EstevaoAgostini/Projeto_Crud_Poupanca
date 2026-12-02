@@ -7,24 +7,6 @@ class Validacao
         return isset($lista[$chave]) ? $lista[$chave] : $padrao;
     }
 
-    public static function cpfValido($cpf)
-    {
-        $n = preg_replace('/\D/', '', $cpf);
-        if (strlen($n) !== 11 || preg_match('/^(\d)\1{10}$/', $n)) {
-            return false;
-        }
-        for ($t = 9; $t < 11; $t++) {
-            $soma = 0;
-            for ($i = 0; $i < $t; $i++) {
-                $soma += (int) $n[$i] * (($t + 1) - $i);
-            }
-            if ((int) $n[$t] !== ((10 * $soma) % 11) % 10) {
-                return false;
-            }
-        }
-        return true;
-    }
-
     public static function formatarCpf($cpf)
     {
         return substr($cpf, 0, 3) . '.' . substr($cpf, 3, 3) . '.' . substr($cpf, 6, 3) . '-' . substr($cpf, 9, 2);
