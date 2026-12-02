@@ -426,7 +426,7 @@ tr:last-child td {
 
 .filtros {
   display: grid;
-  grid-template-columns: repeat(3, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 14px;
   align-items: end;
   padding: 18px 24px;

@@ -48,14 +48,26 @@ class Transacao
         }
     }
 
-    public function somarPorTipo($idConta, $de, $ate)
+    public function somarPorTipo($idConta, $de = null, $ate = null)
     {
         $soma = ['DEPOSITO' => 0.0, 'SAQUE' => 0.0];
+        $sql = 'SELECT tipo, SUM(valor) AS total FROM transacao WHERE id_conta = ?';
+        $tipos = 'i';
+        $params = [$idConta];
+
+        if ($de !== null && $ate !== null) {
+            $sql .= ' AND data_hora >= ? AND data_hora < ?';
+            $tipos .= 'ss';
+            $params[] = $de;
+            $params[] = $ate;
+        }
+
+        $sql .= ' GROUP BY tipo';
         $linhas = Database::consultar(
             $this->conexao,
-            'SELECT tipo, SUM(valor) AS total FROM transacao WHERE id_conta = ? AND data_hora >= ? AND data_hora < ? GROUP BY tipo',
-            'iss',
-            [$idConta, $de, $ate]
+            $sql,
+            $tipos,
+            $params
         );
         foreach ($linhas as $linha) $soma[$linha['tipo']] = (float) $linha['total'];
         return $soma;
@@ -71,11 +83,18 @@ class Transacao
         );
     }
 
-    public function listar($idConta, $de, $ate, $tipo = '')
+    public function listar($idConta, $de = null, $ate = null, $tipo = '')
     {
-        $sql = 'SELECT tipo, valor, saldo_apos_transacao, data_hora FROM transacao WHERE id_conta = ? AND data_hora >= ? AND data_hora < ?';
-        $tipos = 'iss';
-        $params = [$idConta, $de, $ate];
+        $sql = 'SELECT tipo, valor, saldo_apos_transacao, data_hora FROM transacao WHERE id_conta = ?';
+        $tipos = 'i';
+        $params = [$idConta];
+
+        if ($de !== null && $ate !== null) {
+            $sql .= ' AND data_hora >= ? AND data_hora < ?';
+            $tipos .= 'ss';
+            $params[] = $de;
+            $params[] = $ate;
+        }
 
         if ($tipo !== '') {
             $sql .= ' AND tipo = ?';
@@ -85,17 +104,6 @@ class Transacao
 
         $sql .= ' ORDER BY data_hora DESC, id_transacao DESC';
         return Database::consultar($this->conexao, $sql, $tipos, $params);
-    }
-
-    public function saldoAntes($idConta, $data)
-    {
-        $linhas = Database::consultar(
-            $this->conexao,
-            'SELECT saldo_apos_transacao FROM transacao WHERE id_conta = ? AND data_hora < ? ORDER BY data_hora DESC, id_transacao DESC LIMIT 1',
-            'is',
-            [$idConta, $data]
-        );
-        return $linhas ? (float) $linhas[0]['saldo_apos_transacao'] : null;
     }
 
     public static function formatar(array $linhas)

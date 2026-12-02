@@ -55,12 +55,4 @@ class Validacao
         return $centavos;
     }
 
-    public static function validarData($texto)
-    {
-        $data = DateTime::createFromFormat('Y-m-d', $texto);
-        if (!$data || $data->format('Y-m-d') !== $texto) {
-            Resposta::erro('Data inválida.');
-        }
-        return $texto;
-    }
 }
