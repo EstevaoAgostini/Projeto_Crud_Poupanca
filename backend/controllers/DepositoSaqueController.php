@@ -2,17 +2,17 @@
 
 class DepositoSaqueController
 {
-    public function depositar(): void
+    public function depositar()
     {
         $this->movimentar('DEPOSITO');
     }
 
-    public function sacar(): void
+    public function sacar()
     {
         $this->movimentar('SAQUE');
     }
 
-    private function movimentar(string $tipo): void
+    private function movimentar($tipo)
     {
         Resposta::exigirMetodo('POST');
         $idUsuario = Sessao::exigirLogin();

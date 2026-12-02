@@ -2,14 +2,14 @@
 
 class ContaPoupanca
 {
-    private mysqli $conexao;
+    private $conexao;
 
     public function __construct(mysqli $conexao)
     {
         $this->conexao = $conexao;
     }
 
-    public function criar(int $idUsuario): void
+    public function criar($idUsuario)
     {
         Database::consultar(
             $this->conexao,
@@ -19,7 +19,7 @@ class ContaPoupanca
         );
     }
 
-    public function carregar(int $idUsuario): ?array
+    public function carregar($idUsuario)
     {
         $linhas = Database::consultar(
             $this->conexao,

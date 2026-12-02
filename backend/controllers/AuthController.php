@@ -2,7 +2,7 @@
 
 class AuthController
 {
-    public function cadastrar(): void
+    public function cadastrar()
     {
         Resposta::exigirMetodo('POST');
         $dados = Resposta::entrada();
@@ -43,7 +43,7 @@ class AuthController
         Resposta::enviar(['ok' => true, 'mensagem' => 'Conta criada com sucesso!'], 201);
     }
 
-    public function login(): void
+    public function login()
     {
         Resposta::exigirMetodo('POST');
         $dados = Resposta::entrada();
@@ -65,7 +65,7 @@ class AuthController
         Resposta::enviar(['ok' => true]);
     }
 
-    public function logout(): void
+    public function logout()
     {
         Sessao::encerrar();
         Resposta::enviar(['ok' => true]);

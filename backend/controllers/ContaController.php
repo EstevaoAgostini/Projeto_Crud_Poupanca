@@ -2,7 +2,7 @@
 
 class ContaController
 {
-    public function painel(): void
+    public function painel()
     {
         Resposta::exigirMetodo('GET');
         $idUsuario = Sessao::exigirLogin();
@@ -27,7 +27,7 @@ class ContaController
         ]);
     }
 
-    public function perfil(): void
+    public function perfil()
     {
         Resposta::exigirMetodo('GET');
         $idUsuario = Sessao::exigirLogin();
@@ -38,7 +38,7 @@ class ContaController
         Resposta::enviar(['ok' => true, 'perfil' => $perfil]);
     }
 
-    public function sessao(): void
+    public function sessao()
     {
         Resposta::exigirMetodo('GET');
         $idUsuario = Sessao::exigirLogin();

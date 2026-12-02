@@ -22,7 +22,7 @@ require_once __DIR__ . '/../controllers/ContaController.php';
 require_once __DIR__ . '/../controllers/DepositoSaqueController.php';
 require_once __DIR__ . '/../controllers/ExtratoController.php';
 
-set_exception_handler(function (Throwable $e) {
+set_exception_handler(function (Exception $e) {
     $resp = ['ok' => false, 'erro' => 'Erro interno no servidor.'];
     if (MODO_DEBUG) {
         $resp['detalhe'] = $e->getMessage();

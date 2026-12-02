@@ -2,7 +2,7 @@
 
 class Database
 {
-    public static function conectar(): mysqli
+    public static function conectar()
     {
         mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
@@ -18,7 +18,7 @@ class Database
         return $conexao;
     }
 
-    public static function consultar(mysqli $conexao, string $sql, string $tipos = '', array $params = []): array
+    public static function consultar(mysqli $conexao, $sql, $tipos = '', array $params = [])
     {
         $stmt = $conexao->prepare($sql);
 
@@ -38,18 +38,18 @@ class Database
         return $linhas;
     }
 
-    public static function iniciarTransacao(mysqli $conexao): void
+    public static function iniciarTransacao(mysqli $conexao)
     {
         $conexao->autocommit(false);
     }
 
-    public static function confirmarTransacao(mysqli $conexao): void
+    public static function confirmarTransacao(mysqli $conexao)
     {
         $conexao->commit();
         $conexao->autocommit(true);
     }
 
-    public static function desfazerTransacao(mysqli $conexao): void
+    public static function desfazerTransacao(mysqli $conexao)
     {
         $conexao->rollback();
         $conexao->autocommit(true);

@@ -2,7 +2,7 @@
 
 class Senha
 {
-    public static function hash(string $senha): string
+    public static function hash($senha)
     {
         if (function_exists('password_hash')) {
             return password_hash($senha, PASSWORD_DEFAULT);
@@ -11,7 +11,7 @@ class Senha
         return crypt($senha, '$2y$10$' . $sal);
     }
 
-    public static function verificar(string $senha, string $hash): bool
+    public static function verificar($senha, $hash)
     {
         return function_exists('password_verify')
             ? password_verify($senha, $hash)

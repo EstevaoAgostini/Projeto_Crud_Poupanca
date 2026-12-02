@@ -2,14 +2,14 @@
 
 class Transacao
 {
-    private mysqli $conexao;
+    private $conexao;
 
     public function __construct(mysqli $conexao)
     {
         $this->conexao = $conexao;
     }
 
-    public function movimentar(int $idUsuario, string $tipo, int $centavos): float
+    public function movimentar($idUsuario, $tipo, $centavos)
     {
         Database::iniciarTransacao($this->conexao);
         try {
@@ -48,7 +48,7 @@ class Transacao
         }
     }
 
-    public function somarPorTipo(int $idConta, string $de, string $ate): array
+    public function somarPorTipo($idConta, $de, $ate)
     {
         $soma = ['DEPOSITO' => 0.0, 'SAQUE' => 0.0];
         $linhas = Database::consultar(
@@ -61,7 +61,7 @@ class Transacao
         return $soma;
     }
 
-    public function ultimas(int $idConta, int $limite = 5): array
+    public function ultimas($idConta, $limite = 5)
     {
         return Database::consultar(
             $this->conexao,
@@ -71,7 +71,7 @@ class Transacao
         );
     }
 
-    public function listar(int $idConta, string $de, string $ate, string $tipo = ''): array
+    public function listar($idConta, $de, $ate, $tipo = '')
     {
         $sql = 'SELECT tipo, valor, saldo_apos_transacao, data_hora FROM transacao WHERE id_conta = ? AND data_hora >= ? AND data_hora < ?';
         $tipos = 'iss';
@@ -87,7 +87,7 @@ class Transacao
         return Database::consultar($this->conexao, $sql, $tipos, $params);
     }
 
-    public function saldoAntes(int $idConta, string $data): ?float
+    public function saldoAntes($idConta, $data)
     {
         $linhas = Database::consultar(
             $this->conexao,
@@ -98,7 +98,7 @@ class Transacao
         return $linhas ? (float) $linhas[0]['saldo_apos_transacao'] : null;
     }
 
-    public static function formatar(array $linhas): array
+    public static function formatar(array $linhas)
     {
         $saida = [];
         foreach ($linhas as $transacao) {

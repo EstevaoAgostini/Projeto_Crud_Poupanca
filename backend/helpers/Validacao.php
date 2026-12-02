@@ -2,12 +2,12 @@
 
 class Validacao
 {
-    public static function pegar($lista, string $chave, $padrao = '')
+    public static function pegar($lista, $chave, $padrao = '')
     {
         return isset($lista[$chave]) ? $lista[$chave] : $padrao;
     }
 
-    public static function cpfValido(string $cpf): bool
+    public static function cpfValido($cpf)
     {
         $n = preg_replace('/\D/', '', $cpf);
         if (strlen($n) !== 11 || preg_match('/^(\d)\1{10}$/', $n)) {
@@ -25,18 +25,18 @@ class Validacao
         return true;
     }
 
-    public static function formatarCpf(string $cpf): string
+    public static function formatarCpf($cpf)
     {
         return substr($cpf, 0, 3) . '.' . substr($cpf, 3, 3) . '.' . substr($cpf, 6, 3) . '-' . substr($cpf, 9, 2);
     }
 
-    public static function gerarNumeroConta(int $idUsuario): string
+    public static function gerarNumeroConta($idUsuario)
     {
         $base = str_pad((string) $idUsuario, 8, '0', STR_PAD_LEFT);
         return $base . '-' . (array_sum(str_split($base)) % 10);
     }
 
-    public static function lerValor($valor): int
+    public static function lerValor($valor)
     {
         if (is_string($valor)) {
             $valor = str_replace(',', '.', trim($valor));
@@ -55,7 +55,7 @@ class Validacao
         return $centavos;
     }
 
-    public static function validarData(string $texto): string
+    public static function validarData($texto)
     {
         $data = DateTime::createFromFormat('Y-m-d', $texto);
         if (!$data || $data->format('Y-m-d') !== $texto) {

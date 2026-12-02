@@ -2,20 +2,20 @@
 
 class Usuario
 {
-    private mysqli $conexao;
+    private $conexao;
 
     public function __construct(mysqli $conexao)
     {
         $this->conexao = $conexao;
     }
 
-    public function buscarPorEmail(string $email): ?array
+    public function buscarPorEmail($email)
     {
         $linhas = Database::consultar($this->conexao, 'SELECT id_usuario, senha_hash FROM usuario WHERE email = ?', 's', [$email]);
         return $linhas ? $linhas[0] : null;
     }
 
-    public function buscarPorEmailOuCpf(string $email, string $cpfFormatado): bool
+    public function buscarPorEmailOuCpf($email, $cpfFormatado)
     {
         $porEmail = Database::consultar($this->conexao, 'SELECT 1 FROM usuario WHERE email = ?', 's', [$email]);
         if ($porEmail) return true;
@@ -24,7 +24,7 @@ class Usuario
         return (bool) $porCpf;
     }
 
-    public function cadastrar(string $nome, string $email, string $cpfFormatado, string $senhaHash): int
+    public function cadastrar($nome, $email, $cpfFormatado, $senhaHash)
     {
         Database::consultar(
             $this->conexao,
@@ -35,7 +35,7 @@ class Usuario
         return (int) $this->conexao->insert_id;
     }
 
-    public function perfil(int $idUsuario): ?array
+    public function perfil($idUsuario)
     {
         $linhas = Database::consultar(
             $this->conexao,
@@ -46,7 +46,7 @@ class Usuario
         return $linhas ? $linhas[0] : null;
     }
 
-    public function registrarAcesso(int $idUsuario, string $ip): void
+    public function registrarAcesso($idUsuario, $ip)
     {
         Database::consultar(
             $this->conexao,

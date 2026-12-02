@@ -2,7 +2,7 @@
 
 class ExtratoController
 {
-    public function listar(): void
+    public function listar()
     {
         Resposta::exigirMetodo('GET');
         $idUsuario = Sessao::exigirLogin();

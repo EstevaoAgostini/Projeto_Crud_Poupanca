@@ -17,10 +17,12 @@ Sistema web para gerenciamento de uma conta poupança pessoal, desenvolvido como
 | Frontend | **HTML5** | Estrutura das páginas |
 | Frontend | **CSS3** | Estilização e layout responsivo |
 | Frontend | **JavaScript** | Validações e interações no lado do cliente |
-| Backend | **PHP** | Regras de negócio e comunicação com o banco |
+| Backend | **PHP 5.6+** | Regras de negócio e comunicação com o banco |
 | Banco de dados | **MySQL** | Armazenamento e gerenciamento dos dados |
 | Design | **Figma** | Prototipação das telas |
  
+> A compatibilidade com PHP 5.6 atende ambientes legados. Essa versão está fora de suporte e não recebe atualizações de segurança.
+
 ## Funcionalidades
  
 - Cadastro e login de usuários
