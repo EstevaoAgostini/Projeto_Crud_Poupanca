@@ -46,6 +46,27 @@ class Usuario
         return $linhas ? $linhas[0] : null;
     }
 
+    public function atualizarNome($idUsuario, $nome)
+    {
+        $stmt = $this->conexao->prepare('UPDATE usuario SET nome = ? WHERE id_usuario = ?');
+        $stmt->bind_param('si', $nome, $idUsuario);
+        $stmt->execute();
+        $stmt->close();
+
+        $perfil = $this->perfil($idUsuario);
+        return $perfil && $perfil['nome'] === $nome;
+    }
+
+    public function excluir($idUsuario)
+    {
+        $stmt = $this->conexao->prepare('DELETE FROM usuario WHERE id_usuario = ?');
+        $stmt->bind_param('i', $idUsuario);
+        $stmt->execute();
+        $excluiu = $stmt->affected_rows === 1;
+        $stmt->close();
+        return $excluiu;
+    }
+
     public function registrarAcesso($idUsuario, $ip)
     {
         Database::consultar(

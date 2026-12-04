@@ -148,6 +148,14 @@ select:focus {
   background: var(--clara);
 }
 
+.btn-perigo {
+  background: var(--negativo);
+}
+
+.btn-perigo:hover {
+  background: #8f1d14;
+}
+
 .btn-link {
   background: none;
   border: 0;
@@ -359,6 +367,16 @@ select:focus {
 .dados dd {
   font-weight: 600;
   word-break: break-word;
+}
+
+.gerenciamento-excluir {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--borda);
+}
+
+.gerenciamento-excluir .sub {
+  margin-bottom: 12px;
 }
 
 /* ---------- tabelas ---------- */
