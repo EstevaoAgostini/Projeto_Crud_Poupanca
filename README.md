@@ -9,6 +9,7 @@ Sistema web para gerenciamento de uma conta poupança pessoal, desenvolvido como
 | Eduardo Erlacher Melo | Estruturamento, Programação e Documentação|
 | Estevão Nunes Agostini | Design, Programação e Banco de Dados |
 | João Pedro Miranda Dossi | Design e Interatividade |
+| Maria Valentina | Caça à erros e Decisões de Design |
  
 ## Tecnologias utilizadas
  
@@ -21,8 +22,6 @@ Sistema web para gerenciamento de uma conta poupança pessoal, desenvolvido como
 | Banco de dados | **MySQL** | Armazenamento e gerenciamento dos dados |
 | Design | **Figma** | Prototipação das telas |
  
-> A compatibilidade com PHP 5.6 atende ambientes legados. Essa versão está fora de suporte e não recebe atualizações de segurança.
-
 ## Funcionalidades
  
 - Cadastro e login de usuários
